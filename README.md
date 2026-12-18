@@ -1,63 +1,38 @@
-# 🏎️ ApexWheel F1
+> **Paused prototype.** ApexWheel F1 is an experimental prototype and is not currently under active development. No APK or Windows binaries are distributed from this repository. The old v1.3.0 build (and earlier releases) has been removed.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/agra-aarav15/ApexWheel-F1?color=blue&label=Latest%20Release)](https://github.com/agra-aarav15/ApexWheel-F1/releases)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20PC-0b1324.svg)](#)
+# ⚡ The Portfolio — 2 flagships
 
-> **"Built by a racing fan, from the heart — turn your smartphone into an authentic F1 steering wheel and feel every corner."**
+Master plan & interview pitches: **[PROJECTS.md](PROJECTS.md)** · Every recurring error we ever
+hit, hunted down and closed: **[FIXED.md](FIXED.md)**
 
-ApexWheel F1 turns your Android phone into a real Formula 1 steering wheel for your PC. No expensive sim rigs or bulky plastic wheels needed. Just hold your phone in your hands, tilt to steer, and hit the track!
+## Start everything
 
----
+- Windows: double-click **`start-all.bat`**
+- Git Bash: `bash start-all.sh`
 
-## 💙 What It Feels Like (The UI Experience)
+| Project | URL | Real right now? | One thing it needs from you |
+|---|---|---|---|
+> **LeadPilot was REMOVED at owner request** (moved to `_archive/leadpilot/`). ClipBlitz is the only active project.
 
-Everything in ApexWheel is designed to give you that authentic cockpit feeling, wrapped in a sleek **pitch navy dark blue** theme:
+| **LeadPilot 2.0** — WhatsApp AI lead automation + n8n | http://localhost:3002 | AI replies, scoring, CRM dashboard, drag & drop kanban, chat simulator ✅ | scan the QR (`npm start`) *or* connect n8n + Meta Cloud API (see `leadpilot/n8n/README.md`) for full production mode |
+| **ClipBlitz 3.5.0** — AI shorts factory (ProX engine) | http://localhost:4301 | YouTube URL ingest, word-level STT, ProX factor scoring, Candidate Lab, custom cuts, caption burn ✅ | paste a YouTube link → done. OAuth keys (SETUP-YOUTUBE.md) unlock full auto-post |
 
-* 🧭 **Instant Recenter (`📍 Location Pin` Button)**:
-  Tuck into your racing position on your chair or couch, tap the **Recenter** location pin button on the top bar, and the wheel immediately aligns straight with your hands. Zero drift, zero fuss.
-* 🦶 **Pedals That Feel Natural (Slide Upward)**:
-  * **Left Side**: Primary **Brake** pedal (right under your left thumb).
-  * **Right Side**: Primary **Throttle / Gas** pedal (right under your right thumb).
-  * **Natural Slide**: Rest your thumbs at the bottom (0% idle) and slide upward to apply brake or gas (100% full lock). The bar fills upward under your finger just like pushing down on a real pedal!
-* 🔄 **Full 360° Wheel Rotation**:
-  Steer naturally from slight apex adjustments to full hairpins with silky-smooth gyroscope response at any angle.
-* 🚦 **F1 Cockpit Shift Lights & Shifters**:
-  Crisp gear paddle shifters with haptic vibration, rev shift light indicators, and live digital gear readout.
-* 🖥️ **Clean Navy PC Companion**:
-  Emulates a genuine Xbox 360 controller on Windows with zero latency, working seamlessly with **EA Sports F1 25**, **Assetto Corsa**, **Forza Horizon**, and any PC racing game.
+**Ports 3000 and 8787 are intentionally left free** (unrelated apps occupy loopback 3000/3001 —
+that's why LeadPilot is on 3002). ZERO and SiteForge were retired to `_archive/`.
 
----
+## Keys (already wired)
 
-## ⚡ Super Easy Setup (3 Steps)
+- `leadpilot/.env` → `AI_BASE_URL=https://api.groq.com/openai/v1`, `AI_MODEL=openai/gpt-oss-120b`, `AI_API_KEY=gsk_…`
+- `clipblitz/.env` → `CB_AI_BASE=https://api.groq.com/openai/v1`, `CB_AI_MODEL=openai/gpt-oss-120b`, `CB_AI_KEY=gsk_…`, `CB_STT_MODEL=whisper-large-v3-turbo`
 
-### 1. Get the Android App
-Download and install [`ApexWheel.apk`](https://github.com/agra-aarav15/ApexWheel-F1/releases) on your phone.
+Both files are gitignored — never commit them.
 
-### 2. Set Up Your PC
-Download the PC files from the [Releases](https://github.com/agra-aarav15/ApexWheel-F1/releases) section:
-* Run **`ApexWheel-PC-Setup.exe`** once to install the virtual controller driver.
-* Double-click **`ApexWheelServer.exe`** — it opens our clean navy dashboard and starts listening automatically.
+## Smoke tests
 
-### 3. Connect & Race!
-* Connect your phone and PC to the same Wi-Fi (or plug in a USB cable).
-* Open the app, tap the top **Recenter (`📍`)** button to calibrate your center angle.
-* Launch F1 25 or your favorite racing game, jump into the cockpit, and drive with your whole heart!
+- `leadpilot: npm run smoke` (offline pipeline test)
+- `clipblitz: python scripts/smoke.py` (offline e2e with mock STT)
 
----
+## n8n automation (LeadPilot)
 
-## 🎮 Works With Every Game
-
-Because ApexWheel emulates a standard Xbox 360 controller on Windows, it works instantly with:
-* **EA Sports F1 25 / 24 / 23 / 22**
-* **Assetto Corsa & Assetto Corsa Competizione**
-* **Forza Horizon 5 & Forza Motorsport**
-* **BeamNG.drive**
-* **Automobilista 2, Dirt Rally, Project CARS, and more!**
-
----
-
-## 📄 License
-
-This project is proudly licensed under the [MIT License](LICENSE).  
-Free to enjoy, modify, and share with racing fans around the world. Happy racing! 🏁
+`leadpilot/n8n/` has two importable workflows (WhatsApp lead automation + daily hot-lead digest)
+and a click-by-click setup guide: **[leadpilot/n8n/README.md](leadpilot/n8n/README.md)**.

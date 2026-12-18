@@ -40,3 +40,12 @@ local.properties
 .vscode/
 .antigravity/
 Thumbs.db
+
+# Binary artifacts (not distributed)
+*.exe
+*.apk
+*.idsig
+*.dll
+*.msi
+*.zip
+*.tar.gz
